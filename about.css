@@ -1,0 +1,873 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f4f4f4; 
+}
+
+header img{
+    height: 45px;
+}
+
+/* Konteyner (Merkezleme) */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+/* --- 1. ÜST BAR STİLLERİ --- */
+
+.top-bar {
+    background-color: #1F2C47;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 10px 0;
+    line-height: 1; 
+}
+
+.top-bar .container {
+    justify-content: space-between; /* SOLDAKİ sola, SAĞDAKİ sağa yaslanır */
+}
+
+/* Kontakt Bilgileri (Sol Taraf) */
+.contact-info span {
+    margin-right: 20px;
+}
+
+.contact-info i {
+    margin-right: 5px;
+}
+
+/* Yardımcı Navigasyon (Sağ Taraf) */
+.utility-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Dil ve sosyal ikonlar arasına boşluk */
+}
+
+/* Dil Seçenekleri (AZ EN RU) */
+.language-select {
+    display: flex; 
+    align-items: center;
+}
+
+.language-select a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0 5px; 
+    border-right: 1px solid #777;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.language-select a:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.language-select a.active {
+    color: #f8c83a;
+    font-weight: bold;
+}
+
+/* Sosyal İkonlar */
+.social-icons {
+    margin-left: 0; 
+}
+
+.social-icons a {
+    color: #ffffff;
+    margin-left: 10px; 
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.social-icons a:first-child {
+    margin-left: 0;
+}
+
+.social-icons a:hover, .language-select a:hover {
+    color: #f8c83a;
+}
+
+/* --- 2. ANA NAVİGASYON STİLLERİ (BEYAZ BAR) --- */
+
+#main-header {
+    background-color: #ffffff; 
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: background-color 0.3s, padding 0.3s, box-shadow 0.3s;
+    z-index: 1000;
+    
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.8), 
+    rgba(255, 255, 255, 0.2)
+  );
+  backdrop-filter: blur(12px); /* İsteğe bağlı: Blur verir */
+  -webkit-backdrop-filter: blur(12px);
+}
+
+    
+
+#main-header .container {
+    justify-content: space-between; /* LOGO sola, NAVİGASYON VE BUTON sağa yaslanır */
+}
+
+/* Kaydırma Efekti (Sticky) */
+#main-header.sticky {
+    position: fixed; 
+    top: 0;
+    width: 100%;
+    padding: 10px 0; 
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+    background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.8), 
+    rgba(255, 255, 255, 0.2)
+  );
+  backdrop-filter: blur(12px); /* İsteğe bağlı: Blur verir */
+  -webkit-backdrop-filter: blur(12px);
+
+}
+
+/* Logo Stilleri */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-box {
+    background-color: #2b3543;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 5px 10px;
+    line-height: 1;
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1;
+}
+
+.logo-text span {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #000000;
+    margin-top: 3px;
+}
+
+/* Menü Bağlantıları ve Buton Grubu */
+.main-nav {
+    /* Menüyü ve butonu sağa yaslamak için herhangi bir margin-left: auto kuralına gerek yok,
+       çünkü .container zaten space-between kullanıyor. Ancak mobil için önemli */
+    margin-right: 20px; /* Menü ve buton arasına boşluk bırakmak için */
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: #333;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+    height: 100%;
+    display: block;
+    line-height: 20px; 
+}
+
+.main-nav ul li a:hover {
+    color: #f8c83a; 
+}
+
+.main-nav a.active-page {
+    color: #ffc400;  /* sarı renk (hero’daki sarı ile uyumlu) */
+    border-bottom: 3px solid #ffc400;
+    padding-bottom: 1px;
+}
+
+
+.main-nav ul li a:active{
+    border-bottom: 3px solid #f8c83a;
+}
+
+/* Teklif Al Butonu */
+.get-quote-btn {
+    background-color: #f8c83a; 
+    color: #2b3543; 
+    text-decoration: none;
+    padding: 15px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.get-quote-btn:hover {
+    background-color: #e5b729;
+}
+
+/* Hamburger Menü İkonu (Varsayılan olarak gizli) */
+.menu-toggle {
+    display: none; 
+}
+
+/* İçerik Boşluğu */
+.content-spacer {
+    padding: 50px;
+    text-align: center;
+}
+
+
+/* --- RESPONSIVE AYARLAR --- */
+
+/* 1. Tablet ve Küçük Laptoplar İçin (Max 1024px) */
+@media (max-width: 1024px) {
+    .main-nav {
+        margin-right: 10px; /* Boşluğu azaltma */
+    }
+    .main-nav ul li a {
+        padding: 0 10px; 
+    }
+    .main-nav ul li a:hover,
+    .main-nav ul li a.current {
+        padding-bottom: 22px; 
+    }
+    .get-quote-btn {
+        padding: 12px 20px; 
+    }
+}
+
+/* 2. Telefon ve Dikey Tabletler İçin (Max 768px) */
+@media (max-width: 768px) {
+    /* Üst Bar Düzeni */
+    .top-bar .container {
+        flex-direction: column; 
+        align-items: flex-start;
+        gap: 8px; 
+    }
+    .utility-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+    .contact-info {
+        margin-right: 0; 
+    }
+
+    /* Ana Navigasyon Düzeni */
+    #main-header .container {
+        flex-wrap: wrap; 
+        justify-content: space-between;
+    }
+    
+    /* Navigasyon menüsünü gizleme */
+    .main-nav {
+        display: none; 
+        width: 100%;
+        order: 3; 
+        margin-right: 0;
+    }
+
+    .main-nav ul {
+        flex-direction: column; 
+        text-align: center;
+        background-color: #f4f4f4; 
+        margin-top: 10px;
+        padding: 10px 0;
+        border-top: 1px solid #ddd;
+    }
+
+    .main-nav ul li a {
+        padding: 10px 0;
+        border-bottom: none;
+    }
+    
+    .main-nav ul li a:hover
+    .main-nav ul li a.current {
+        border-bottom: none;
+        color: #f8c83a;
+        padding-bottom: 10px;
+    }
+
+    /* Teklif Al Butonu */
+    .get-quote-btn {
+        display: none; 
+    }
+    
+    /* Hamburger Menü İkonu (Görünür hale geldi) */
+    .menu-toggle {
+        display: block; 
+        font-size: 24px;
+        cursor: pointer;
+        color: #2b3543;
+        margin-left: 15px;
+        order: 2; 
+    }
+}
+
+/* Telefonlar İçin (Max 480px) */
+@media (max-width: 480px) {
+    .contact-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .contact-info span {
+        margin-right: 0;
+    }
+}
+
+/* JavaScript ile açılan menü sınıfı */
+.main-nav.active {
+    display: block;
+}
+
+
+
+.main-footer {
+    background-color: #1F2C47; /* Koyu Lacivert Arka Plan */
+    color: #ffffff;
+    font-family: sans-serif;
+}
+
+.main-footer img{
+    width: 40px;
+}
+
+/* CTA Bölümü Stilleri */
+.footer-cta {
+    background-color: #1F2C47; /* CTA için biraz daha açık ton */
+    padding: 60px 0;
+    text-align: center;
+}
+
+.cta-container {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cta-content h2 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-top: 0;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.cta-content p {
+    font-size: 16px;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn.quote-btn {
+    background-color: #f8c83a;
+    color: #2b3543;
+    padding: 15px 30px;
+    font-weight: bold;
+    border: none;
+    text-transform: uppercase;
+}
+.btn.quote-btn:hover {
+    background-color: #e5b729;
+}
+
+.btn.download-btn {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 15px 30px;
+    font-weight: bold;
+    border: 1px solid #ffffff;
+    text-transform: uppercase;
+}
+.btn.download-btn i {
+    margin-right: 8px;
+}
+.btn.download-btn:hover {
+    background-color: #ffffff;
+    color: #2b3543;
+}
+
+
+/* Ana Altbilgi İçeriği (Grid) */
+.footer-content {
+    padding: 60px 0 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr; /* Sütun genişlikleri */
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.footer-col {
+    padding-right: 15px;
+}
+
+.col-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #f8c83a; /* Başlık Rengi Sarı */
+    text-transform: uppercase;
+}
+
+/* Logo Stilleri (Footer için) */
+.footer-logo {
+    margin-bottom: 20px;
+    align-items: flex-start; /* Logo metninin altta kalmasını engellemek için */
+}
+
+.footer-logo span{
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #000000;
+    margin-top: 3px;
+}
+
+.footer-logo .logo-text {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+
+.brand-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ccc;
+    margin: 0;
+}
+
+/* Menü Bağlantıları */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #f8c83a;
+}
+
+/* İletişim Bilgileri */
+.footer-col address p {
+    color: #ccc;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 10px 0;
+}
+
+.footer-col address i {
+    color: #f8c83a;
+    margin-right: 10px;
+    width: 15px; /* İkonların hizalanması için */
+    text-align: center;
+}
+
+/* Alt Telif Hakkı Çubuğu */
+.footer-bottom {
+    padding: 20px 0;
+    font-size: 12px;
+}
+
+.footer-bottom .container {
+    justify-content: space-between;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #aaa;
+}
+
+/* --- RESPONSIVE AYARLAR (Footer İçin) --- */
+
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr; /* Üç sütuna düşürme */
+        gap: 20px;
+    }
+    .footer-col.brand-info {
+        grid-column: 1 / span 3; /* Marka bilgisini tam satıra yayma */
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-cta {
+        padding: 40px 0;
+    }
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .btn.quote-btn, .btn.download-btn {
+        width: 80%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr; /* Tüm sütunları dikey sırala */
+        text-align: center;
+        padding: 0 5%;
+    }
+    .footer-col {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+    .footer-col.brand-info {
+        grid-column: 1; 
+    }
+    .footer-bottom .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-bottom p {
+        margin-bottom: 5px;
+    }
+}
+
+
+
+
+.about-hero .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 19, 40, 0.7
+    ); /* Lacivert tonlu karartma */
+}
+
+.about-hero .content {
+    position: relative;
+    z-index: 2;
+}
+
+.about-hero h1 {
+    color: white;
+    font-size: 52px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.underline1 {
+    width: 70px;
+    height: 4px;
+    background: #f1c40f; /* Sarı çizgi */
+    margin-top: 12px;
+}
+
+
+
+.about-two-col {
+    width: 100%;
+    padding: 80px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    flex-wrap: wrap; /* RESPONSIVE için önemli */
+    box-sizing: border-box;
+}
+
+.about-left {
+    flex: 1 1 450px; /* responsive genişlik */
+    min-width: 300px;
+}
+
+.about-left h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0d1b2a;
+    margin-bottom: 25px;
+}
+
+.about-left p {
+    font-size: 18px;
+    color: #445567;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.stats {
+    margin-top: 40px;
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap; /* küçük ekranda alt alta */
+}
+
+.stat-box {
+    border-left: 4px solid #f1c40f;
+    padding-left: 15px;
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0d1b2a;
+}
+
+.stat-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #445567;
+}
+
+/* ---------- SAĞ TARAF (RESİM BÖLÜMÜ) ---------- */
+
+.about-right {
+    flex: 1 1 450px; /* responsive genişlik */
+    min-width: 300px;
+}
+
+.about-right img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    object-fit: cover;
+    
+    /* Overflow taşmasını engelleyen kritik özellik */
+    max-width: 100%;
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+
+@media (max-width: 992px) {
+    .about-two-col {
+        gap: 40px;
+        padding: 60px 5%;
+    }
+    
+    .about-left h2 {
+        font-size: 28px;
+    }
+    
+    .stat-number {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-two-col {
+        flex-direction: column;
+    }
+    
+    .about-right img {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-left h2 {
+        font-size: 24px;
+    }
+    
+    .about-left p {
+        font-size: 16px;
+    }
+    
+    .stats {
+        gap: 30px;
+    }
+}
+
+
+.about-hero {
+    position: relative;
+    width: 100%;
+    height: 350px; /* Yükseklik */
+    background: url("mainbg.png") center/cover no-repeat; /* Arka plan resmi */
+    display: flex;
+    align-items: flex-end;
+    padding: 50px;
+    box-sizing: border-box;
+}
+
+
+
+
+.mission-vision-container {
+    display: flex; /* Kartları yan yana hizalamak için */
+    justify-content: center; /* Yatayda ortalamak için */
+    align-items: center;
+    padding: 50px 20px; /* Üst ve alt boşluk */
+    background-color: #242c38; /* Görseldeki koyu mavi arka plan rengi */
+}
+
+/* Her Bir Kartın Stili */
+.card {
+    flex: 1; /* Esnekliği ayarlama, eşit genişlikte olmalarını sağlama */
+    max-width: 600px; /* Kartların maksimum genişliği */
+    margin: 0 35px; /* Kartlar arasında yatay boşluk */
+    padding: 20px;
+    height: 200px;
+    box-shadow: -1px 1px 10px -4px rgba(255,255,255,0.47) inset;
+-webkit-box-shadow: -1px 1px 10px -4px rgba(255,255,255,0.47) inset;
+-moz-box-shadow: -1px 1px 10px -4px rgba(255,255,255,0.47) inset;
+    background-color: #2d3748; /* Kartların arka plan rengi (Görseldeki koyu gri-mavi) */
+    border-radius: 4px; /* Hafif yuvarlatılmış köşeler */
+    color: #ffffff; /* Varsayılan metin rengi */
+    box-sizing: border-box; /* Padding'in genişliğe dahil edilmesini sağlama */
+}
+
+/* Başlık Stili */
+.card-title {
+    font-size: 1.5em;
+    color: #f39c12; /* Görseldeki sarı/turuncu renk */
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* Metin Stili */
+.card-text {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #cccccc; /* Açıklama metni için açık renk */
+}
+
+/* Mobil Cihazlar İçin Duyarlı Tasarım */
+@media (max-width: 768px) {
+    .mission-vision-container {
+        flex-direction: column; /* Küçük ekranlarda kartları alt alta sıralama */
+    }
+
+    .card {
+        margin: 15px 0; /* Alt alta sıralandığında dikey boşluk */
+        max-width: 100%; /* Tam genişlik kullanma */
+    }
+}
+
+
+
+
+/* Temel Değerler Bölümü Stili */
+.core-values-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #f8f8f8; /* Beyaz/Açık Gri Arka Plan */
+}
+
+/* Bölüm Başlığı Stili */
+.section-heading {
+    font-size: 2em;
+    color: #242c38; /* Koyu Metin */
+    margin-bottom: 60px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Değer Kartları Kapsayıcısı */
+.values-container {
+    display: flex; /* Kartları yan yana dizmek için */
+    justify-content: center;
+    gap: 20px; /* Kartlar arası boşluk */
+    flex-wrap: wrap; 
+}
+
+/* Tek Bir Değer Kartı Stili - YÜKSEKLİK ARTIRILDI */
+.value-card {
+    background-color: #ffffff; /* Kartların içi beyaz */
+    padding: 30px 15px 40px 15px; /* Alt padding artırılarak kutu uzunluğu (yüksekliği) artırıldı */
+    width: 300px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #eee; 
+    min-height: 50px; 
+}
+
+/* İkon Kapsayıcısı */
+.icon-container {
+    margin-bottom: 20px;
+}
+
+/* İkon Stili (Çek İşareti) - ARKA PLAN BEYAZ YAPILDI */
+.check-icon {
+    width: 52px; 
+    height: 52px;
+}
+
+/* SVG İÇİNDEKİ DAİRENİN RENGİNİN BEYAZ YAPILMASI */
+.check-icon circle {
+    fill: #ffffff; /* Dairenin dolgu rengi beyaza ayarlandı */
+    stroke: #2d3748; /* Dış çerçeve rengi (isteğe bağlı, görselde koyu) */
+    stroke-width: 2; 
+}
+
+/* SVG İÇİNDEKİ TİK İŞARETİNİN RENGİ */
+.check-icon path {
+    stroke: #2d3748; /* Tik işareti rengi koyu yapıldı (görseldekinin tonuna yakın) */
+    stroke-width: 4; 
+}
+
+/* Değer Başlığı */
+.value-title {
+    font-size: 1.1em;
+    color: #242c38; 
+    font-weight: bold;
+    margin-bottom: 30px; 
+    letter-spacing: 0.5px;
+}
+
+/* Alt Çizgi Stili */
+.underline {
+    width: 100%;
+    height: 4px;
+    background-color: #f39c12; 
+}
+
+/* Mobil Cihazlar İçin Duyarlı Tasarım */
+@media (max-width: 1200px) {
+    .values-container {
+        gap: 15px;
+    }
+    .value-card {
+        width: 45%; 
+    }
+}
+
+@media (max-width: 600px) {
+    .value-card {
+        width: 100%; 
+        margin-bottom: 20px;
+    }
+}
